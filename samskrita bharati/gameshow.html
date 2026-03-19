@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Samskrita Bharati gameshow stage for Sanskrit vocabulary learning.">
+	<title>Samskrita Bharati Gameshow Stage</title>
+	<link rel="stylesheet" href="css/sbcss.css">
+</head>
+<body>
+	<header class="hero" aria-labelledby="project-title">
+		<div class="hero__content">
+			<div class="hero-top-row">
+			<p class="eyebrow">Riipen x Class Prototype</p>
+			</div>
+			<h1 id="project-title">Samskrita Bharati Sanskrit Gameshow</h1>
+			<p class="subtitle">Live stage mode. Round starts from your setup selection.</p>
+			<p class="subtitle"><strong>Player:</strong> <span id="player-name-display">Guest</span> | <a href="sbhtml.html">Back to Setup</a></p>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="panel" aria-labelledby="game-title">
+			<h2 id="game-title">Quiz Stage</h2>
+			<div class="scoreboard" id="scoreboard" aria-live="polite">
+				<p><strong>Round:</strong> <span id="round-name">Not started</span></p>
+				<p><strong>Score:</strong> <span id="score">0</span></p>
+				<p><strong>Progress:</strong> <span id="progress">0/0</span></p>
+				<p><strong>Streak:</strong> <span id="streak">0</span></p>
+				<button type="button" id="help-btn" hidden>Help</button>
+			</div>
+
+			<div id="help-panel" class="help" hidden>
+				<h3>How to Play</h3>
+				<p>1. Listen or read the prompt and choose one of the four options.</p>
+				<p>2. Use keyboard shortcuts: 1 to 4, then Enter to submit.</p>
+				<p>3. Earn points and streak bonuses. Watch the timer each question.</p>
+			</div>
+
+			<div id="quiz-area" class="quiz-area" aria-live="polite">
+				<p>Preparing your selected round...</p>
+			</div>
+		</section>
+
+		<section class="panel" aria-labelledby="results-title">
+			<h2 id="results-title">Results and History</h2>
+			<div id="final-message" class="result-box">
+				<p>No round played yet.</p>
+			</div>
+			<h3>Recent Attempts</h3>
+			<ul id="history-list" class="history-list"></ul>
+			<p><strong>High Score:</strong> <span id="high-score">0</span></p>
+		</section>
+	</main>
+
+	<footer class="footer-note">
+		<p>Tip: set up a new round in the setup screen, then come back here to play.</p>
+	</footer>
+
+	<script src="js/sbjs.js"></script>
+</body>
+</html>

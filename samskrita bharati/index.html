@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enter your name before starting the Samskrita Bharati gameshow.">
+  <title>Enter Name | Sanskrit Gameshow</title>
+  <link rel="stylesheet" href="css/sbcss.css">
+</head>
+<body class="entry-page">
+  <canvas id="bg-canvas"></canvas>
+  <main class="landing-screen" aria-labelledby="landing-title">
+    <img src="images/sblogo.jpg" alt="Samskrita Bharati logo" class="landing-logo">
+    <h1 id="landing-title">Spell Your Name in Sanskrit</h1>
+    <p>Tap the letters below to build your name — your phonetic name appears in the golden bar.</p>
+
+    <div class="name-display">
+      <div class="name-display__sanskrit" id="name-sanskrit">—</div>
+      <div class="name-display__bar">
+        <span class="name-display__label">Phonetic:</span>
+        <span class="name-display__roman" id="name-roman">your name here</span>
+      </div>
+    </div>
+
+    <div class="sk-keyboard" id="sanskrit-keyboard" aria-label="Sanskrit character keyboard"></div>
+
+    <div class="sk-actions">
+      <button type="button" id="key-backspace" class="sk-ctrl-btn">⌫ Back</button>
+      <button type="button" id="key-clear" class="sk-ctrl-btn">✕ Clear</button>
+      <button type="button" id="key-continue" class="sk-continue-btn">Continue →</button>
+    </div>
+
+    <p id="player-entry-message" class="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/entry.js"></script>
+</body>
+</html>

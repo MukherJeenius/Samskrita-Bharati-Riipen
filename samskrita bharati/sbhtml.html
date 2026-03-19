@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Samskrita Bharati gameshow prototype for Sanskrit vocabulary learning.">
+	<title>Samskrita Bharati Gameshow Prototype</title>
+	<link rel="stylesheet" href="css/sbcss.css">
+</head>
+<body>
+	<header class="hero" aria-labelledby="project-title">
+		<div class="hero__content">
+			<div class="hero-top-row">
+			<p class="eyebrow">Riipen x Class Prototype</p>
+			</div>
+			<h1 id="project-title">Samskrita Bharati Sanskrit Gameshow</h1>
+			<p class="subtitle">Configure your round here, then launch the gameshow stage on the next page.</p>
+			<p class="subtitle"><strong>Player:</strong> <span id="player-name-display">Guest</span> | <a href="index.html">Change Name</a></p>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="panel" aria-labelledby="host-panel-title">
+			<h2 id="host-panel-title">Host Configuration</h2>
+			<p class="small-text">Configure this round before starting the activity.</p>
+
+			<form id="config-form" novalidate>
+				<label for="show-title">Round title</label>
+				<input id="show-title" name="showTitle" type="text" maxlength="50" value="Beginner Sanskrit Round">
+
+				<label for="question-count">Number of quiz questions</label>
+				<input id="question-count" name="questionCount" type="number" min="3" max="12" value="6">
+
+				<label for="points-correct">Points per correct answer</label>
+				<input id="points-correct" name="pointsCorrect" type="number" min="1" max="50" value="10">
+
+				<div class="row-actions">
+					<button type="submit" id="apply-config-btn">Apply Configuration</button>
+					<button type="button" id="start-btn">Start Gameshow</button>
+					<button type="button" id="start-audio-btn" class="secondary">Start Audio Round</button>
+				</div>
+			</form>
+			<p id="config-message" class="status" aria-live="polite"></p>
+		</section>
+
+		<section class="panel" aria-labelledby="practice-title">
+			<h2 id="practice-title">Practice Deck</h2>
+			<p class="small-text">Use these flashcards before attempting the quiz.</p>
+			<div id="vocab-list" class="vocab-list" aria-live="polite"></div>
+		</section>
+
+		<section class="panel" id="listen-game-section" aria-labelledby="listen-game-title" hidden>
+			<h2 id="listen-game-title">🎵 Listen &amp; Guess</h2>
+			<p class="small-text">Hear the Sanskrit word spoken aloud — then tap the correct English meaning!</p>
+			<div id="listen-game-area"></div>
+		</section>
+
+		<section class="panel" aria-labelledby="game-title">
+			<h2 id="game-title">Quiz Stage</h2>
+			<p class="small-text">This panel opens in the live round view after you press a Start button above.</p>
+			<div class="scoreboard" id="scoreboard" aria-live="polite">
+				<p><strong>Round:</strong> <span id="round-name">Not started</span></p>
+				<p><strong>Score:</strong> <span id="score">0</span></p>
+				<p><strong>Progress:</strong> <span id="progress">0/0</span></p>
+				<p><strong>Streak:</strong> <span id="streak">0</span></p>
+				<button type="button" id="help-btn" hidden>Help</button>
+			</div>
+
+			<div id="help-panel" class="help" hidden>
+				<h3>How to Play</h3>
+				<p>1. Review the flashcards and use the speaker buttons to hear pronunciation.</p>
+				<p>2. Press Start Gameshow and answer each multiple-choice question.</p>
+				<p>3. You earn points for correct answers and see your total at the end.</p>
+			</div>
+
+			<div id="quiz-area" class="quiz-area" aria-live="polite">
+				<p>Configure and start the round to begin the quiz.</p>
+			</div>
+		</section>
+
+		<section class="panel" aria-labelledby="results-title">
+			<h2 id="results-title">Results and History</h2>
+			<div id="final-message" class="result-box">
+				<p>No round played yet.</p>
+			</div>
+			<h3>Recent Attempts</h3>
+			<ul id="history-list" class="history-list"></ul>
+			<p><strong>High Score:</strong> <span id="high-score">0</span></p>
+		</section>
+	</main>
+
+	<footer class="footer-note">
+		<p>Tip: practise with the flip cards and <strong>Listen &amp; Guess</strong> before starting the quiz!</p>
+	</footer>
+
+	<script src="js/sbjs.js"></script>
+</body>
+</html>
